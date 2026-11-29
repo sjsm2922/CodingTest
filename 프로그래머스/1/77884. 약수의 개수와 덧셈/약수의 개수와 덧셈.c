@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <stdbool.h>
+#include <stdlib.h>
+
+int solution(int left, int right) {
+    int answer = 0;
+
+    for (int num = left; num <= right; num++) {
+        int count = 0;
+        for (int div = 1; div <= num; div++) {
+            if (num % div == 0) {
+                count++;
+            }
+        }
+
+        if (count % 2 == 0) {
+            answer += num;
+        } else {
+            answer -= num;
+        }
+    }
+
+    return answer;
+}
